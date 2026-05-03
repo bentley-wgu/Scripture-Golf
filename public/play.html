@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b3d91" />
+  <title>Scripture Golf · Play</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="page-play">
+  <main id="app">
+    <!-- Connecting / lobby -->
+    <section id="view-lobby" class="view active">
+      <header class="play-header">
+        <div class="logo">⛳️</div>
+        <h1>Scripture Golf</h1>
+      </header>
+      <div class="card">
+        <div class="muted small">You're in</div>
+        <div class="big-code small" id="code">----</div>
+        <div class="muted small">as</div>
+        <div class="player-name" id="name">…</div>
+      </div>
+      <div class="card subtle">
+        <p>Waiting for the host to start…</p>
+        <div class="dots"><span></span><span></span><span></span></div>
+      </div>
+      <button id="leave-btn" class="btn btn-tertiary">Leave</button>
+    </section>
+
+    <!-- Active round - guess form -->
+    <section id="view-round" class="view">
+      <header class="play-round-header">
+        <div class="round-badge">
+          R<span id="round-num">1</span>/<span id="round-total">10</span>
+        </div>
+        <div id="timer" class="timer-pill">30</div>
+      </header>
+
+      <div class="card">
+        <div class="muted small" id="prompt-type">Verse</div>
+        <p class="prompt-text" id="prompt-text">…</p>
+      </div>
+
+      <form id="guess-form" autocomplete="off">
+        <label>
+          <span>Standard work</span>
+          <select id="volume-select" required></select>
+        </label>
+        <label>
+          <span>Book</span>
+          <select id="book-select" required disabled></select>
+        </label>
+        <div class="row-2">
+          <label>
+            <span id="chapter-label">Chapter / Section</span>
+            <input
+              type="number" id="chapter-input" min="1" max="200"
+              required inputmode="numeric" placeholder="e.g. 3" />
+          </label>
+          <label id="verse-label-wrap">
+            <span>Verse</span>
+            <input
+              type="number" id="verse-input" min="1" max="200"
+              inputmode="numeric" placeholder="e.g. 7" />
+          </label>
+        </div>
+        <button type="submit" id="submit-btn" class="btn btn-primary big">
+          Submit guess
+        </button>
+        <p class="error" id="guess-error"></p>
+      </form>
+    </section>
+
+    <!-- Submitted - waiting -->
+    <section id="view-submitted" class="view">
+      <div class="big-status" id="status-icon">⏳</div>
+      <h2 id="status-title">Locked in!</h2>
+      <p class="muted" id="status-sub">Waiting for the round to end…</p>
+      <div class="card subtle">
+        <div class="row-between">
+          <span class="muted small">Your guess</span>
+          <span id="your-guess" class="value">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Between rounds -->
+    <section id="view-between" class="view">
+      <h2 class="section-title">Round results</h2>
+      <div class="card">
+        <div class="row-between">
+          <span class="muted small">The reference was</span>
+          <span class="value" id="between-answer">—</span>
+        </div>
+        <div class="row-between">
+          <span class="muted small">Your result</span>
+          <span class="value" id="between-result">—</span>
+        </div>
+      </div>
+      <h2 class="section-title">Leaderboard</h2>
+      <ol id="leaderboard" class="leaderboard"></ol>
+      <p class="muted small center">Waiting for the host to start the next round…</p>
+    </section>
+
+    <!-- Ended -->
+    <section id="view-end" class="view">
+      <h1 class="trophy">🏆 Game over!</h1>
+      <h2 class="section-title">Final standings</h2>
+      <ol id="final-leaderboard" class="leaderboard final"></ol>
+      <button class="btn btn-secondary" onclick="location.href='/'">Play again</button>
+    </section>
+
+    <!-- Error overlay -->
+    <section id="view-error" class="view">
+      <h2>Oops</h2>
+      <p id="error-msg" class="muted">Something went wrong.</p>
+      <button class="btn btn-secondary" onclick="location.href='/'">Back to start</button>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/play.js"></script>
+</body>
+</html>

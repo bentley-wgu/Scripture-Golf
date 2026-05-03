@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b3d91" />
+  <title>Scripture Golf · Host</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="page-host">
+  <main id="app">
+    <!-- Lobby -->
+    <section id="view-lobby" class="view active">
+      <header class="host-header">
+        <h1>Scripture Golf</h1>
+        <p class="muted">Players, join from your phone:</p>
+      </header>
+
+      <div class="join-info">
+        <div class="join-step">
+          <div class="step-label">Step 1 · Open</div>
+          <div class="big-url" id="join-url">…</div>
+        </div>
+        <div class="join-step">
+          <div class="step-label">Step 2 · Enter code</div>
+          <div class="big-code" id="room-code">----</div>
+        </div>
+      </div>
+
+      <div class="lobby-bottom">
+        <div class="players-block">
+          <h2>Players <span id="player-count" class="badge">0</span></h2>
+          <ul id="player-list" class="player-grid"></ul>
+        </div>
+        <button id="start-btn" class="btn btn-primary big" disabled>
+          Start game
+        </button>
+      </div>
+    </section>
+
+    <!-- Round in progress -->
+    <section id="view-round" class="view">
+      <header class="round-header">
+        <div class="round-info">
+          Round <span id="round-num">1</span> / <span id="round-total">10</span>
+        </div>
+        <div id="timer" class="timer">30</div>
+        <div class="answered-info">
+          <span id="answered-count">0</span> / <span id="answered-total">0</span> answered
+        </div>
+      </header>
+
+      <div class="scripture-stage">
+        <div class="scripture-type" id="scripture-type">Verse</div>
+        <blockquote class="scripture-text" id="scripture-text"></blockquote>
+        <p class="muted small">Players: type the reference on your phone!</p>
+      </div>
+    </section>
+
+    <!-- Between rounds -->
+    <section id="view-between" class="view">
+      <header class="round-header">
+        <div class="round-info">
+          Round <span id="between-round-num">1</span> of <span id="between-round-total">10</span>
+        </div>
+      </header>
+
+      <div class="answer-card">
+        <div class="muted small">The reference was</div>
+        <div class="answer-ref" id="answer-ref">—</div>
+      </div>
+
+      <h2 class="section-title">Leaderboard</h2>
+      <ol id="leaderboard" class="leaderboard"></ol>
+
+      <button id="next-btn" class="btn btn-primary big">Next round →</button>
+    </section>
+
+    <!-- Game ended -->
+    <section id="view-end" class="view">
+      <h1 class="trophy">🏆 Game over!</h1>
+      <h2 class="section-title">Final standings</h2>
+      <ol id="final-leaderboard" class="leaderboard final"></ol>
+      <button class="btn btn-secondary" onclick="location.reload()">Play again</button>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>

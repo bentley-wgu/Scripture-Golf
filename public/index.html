@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b3d91" />
+  <title>Scripture Golf</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="page-landing">
+  <main class="landing">
+    <header class="landing-header">
+      <div class="logo">⛳️</div>
+      <h1>Scripture Golf</h1>
+      <p class="tagline">Guess the reference. Fastest correct wins!</p>
+    </header>
+
+    <section class="card">
+      <h2>Join a game</h2>
+      <form id="join-form" autocomplete="off">
+        <label>
+          <span>Room code</span>
+          <input
+            id="join-code" name="code" required maxlength="4"
+            inputmode="latin" autocapitalize="characters"
+            placeholder="ABCD" />
+        </label>
+        <label>
+          <span>Your nickname</span>
+          <input
+            id="join-name" name="name" required maxlength="20"
+            placeholder="e.g. Sam" />
+        </label>
+        <button type="submit" class="btn btn-primary">Join game</button>
+        <p class="error" id="join-error"></p>
+      </form>
+    </section>
+
+    <section class="card subtle">
+      <h2>Hosting a game?</h2>
+      <p>Open the host screen on a TV, computer, or projector.</p>
+      <a class="btn btn-secondary" href="/host.html">Open host screen</a>
+    </section>
+
+    <footer class="landing-footer">
+      <p>A friendly game using verses and chapter headings from the LDS scripture library.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Pre-fill code from ?code=ABCD links shared by the host.
+    const params = new URLSearchParams(location.search);
+    if (params.get("code")) {
+      document.getElementById("join-code").value =
+        params.get("code").toUpperCase();
+    }
+
+    const form = document.getElementById("join-form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("join-code").value
+        .toUpperCase().trim();
+      const name = document.getElementById("join-name").value.trim();
+      const err = document.getElementById("join-error");
+      err.textContent = "";
+      if (!/^[A-Z]{4}$/.test(code)) {
+        err.textContent = "Room codes are 4 letters.";
+        return;
+      }
+      if (!name) {
+        err.textContent = "Please enter a nickname.";
+        return;
+      }
+      sessionStorage.setItem("sg.code", code);
+      sessionStorage.setItem("sg.name", name);
+      location.href = "/play.html";
+    });
+  </script>
+</body>
+</html>
